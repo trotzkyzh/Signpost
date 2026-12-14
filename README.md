@@ -1,4 +1,4 @@
-# BrowserWahl
+# Signpost
 
 Eine winzige native macOS-App: Als Standardbrowser eingerichtet, öffnet sie bei jedem angeklickten Link ein kleines Popup beim Mauszeiger, in dem du wählst, mit welchem Browser der Link aufgehen soll.
 
@@ -18,10 +18,10 @@ Benötigt macOS 13 oder neuer und die Xcode Command Line Tools (`swiftc`).
 
 ```bash
 ./build.sh
-cp -R build/BrowserWahl.app ~/Applications/
+cp -R build/Signpost.app ~/Applications/
 ```
 
-Danach BrowserWahl per Doppelklick öffnen und «Als Standardbrowser festlegen» wählen.
+Danach Signpost per Doppelklick öffnen und «Als Standardbrowser festlegen» wählen.
 
 ## Lizenz
 

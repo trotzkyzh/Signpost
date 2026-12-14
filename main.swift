@@ -1,4 +1,4 @@
-// BrowserWahl
+// Signpost
 // Copyright © 2026 timmelsjoch SW productions
 
 import AppKit
@@ -76,7 +76,7 @@ final class SettingsController: NSObject, NSWindowDelegate {
 
         window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 380, height: 200),
                           styleMask: [.titled, .closable], backing: .buffered, defer: false)
-        window.title = "BrowserWahl – Einstellungen"
+        window.title = "Signpost – Einstellungen"
         window.delegate = self
         window.isReleasedWhenClosed = false
 
@@ -324,6 +324,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc func clicked(_ sender: NSButton) { choose?(sender.tag) }
+}
+
+// Einstellungen der früheren Version «BrowserWahl» einmalig übernehmen
+if UserDefaults.standard.object(forKey: Store.key) == nil,
+   let old = UserDefaults(suiteName: "local.browserwahl")?.stringArray(forKey: Store.key) {
+    Store.enabledIDs = old
 }
 
 let app = NSApplication.shared
