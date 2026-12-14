@@ -6,4 +6,4 @@ rm -rf build && mkdir -p $APP/Contents/MacOS
 swiftc -O -swift-version 5 main.swift -o $APP/Contents/MacOS/Signpost
 cp Info.plist $APP/Contents/
 codesign --force --sign - $APP
-echo "OK: $APP"
+echo "Built: $APP"

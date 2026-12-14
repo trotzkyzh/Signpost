@@ -3,7 +3,7 @@
 
 import AppKit
 
-// MARK: - Browser & Einstellungen
+// MARK: - Browsers & settings
 
 struct Browser {
     let bundleID: String
@@ -16,7 +16,7 @@ enum Store {
     static let key = "enabledBrowsers"
     static let fallback = ["com.apple.Safari", "com.google.Chrome"]
 
-    /// Alle installierten Apps, die http-Links öffnen können (ohne uns selbst).
+    /// All installed apps that can open http links (excluding ourselves).
     static func installed() -> [Browser] {
         let me = Bundle.main.bundleIdentifier
         var seen = Set<String>()
@@ -35,7 +35,7 @@ enum Store {
         set { UserDefaults.standard.set(newValue, forKey: key) }
     }
 
-    /// Gewählte Browser in gespeicherter Reihenfolge, nur installierte.
+    /// Selected browsers in saved order, installed ones only.
     static func enabled() -> [Browser] {
         let all = installed()
         return enabledIDs.compactMap { id in all.first { $0.bundleID == id } }
@@ -53,16 +53,16 @@ final class ChooserPanel: NSPanel {
     }
     override func resignKey() {
         super.resignKey()
-        onKey?("esc") // Klick daneben = abbrechen
+        onKey?("esc") // click outside = cancel
     }
 }
 
-// MARK: - Einstellungsfenster
+// MARK: - Settings window
 
 final class SettingsController: NSObject, NSWindowDelegate {
     var window: NSWindow!
     var all: [Browser] = []
-    var order: [String] = []        // Reihenfolge aller Zeilen
+    var order: [String] = []        // order of all rows
     var enabled = Set<String>()
     let stack = NSStackView()
     let defaultLabel = NSTextField(labelWithString: "")
@@ -76,13 +76,13 @@ final class SettingsController: NSObject, NSWindowDelegate {
 
         window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 380, height: 200),
                           styleMask: [.titled, .closable], backing: .buffered, defer: false)
-        window.title = "Signpost – Einstellungen"
+        window.title = "Signpost – Settings"
         window.delegate = self
         window.isReleasedWhenClosed = false
 
-        let title = NSTextField(labelWithString: "Welche Browser sollen im Popup erscheinen?")
+        let title = NSTextField(labelWithString: "Which browsers should appear in the popup?")
         title.font = .boldSystemFont(ofSize: 13)
-        let hint = NSTextField(wrappingLabelWithString: "Mit ↑ ↓ legst du die Reihenfolge fest. Im Popup wählst du per Klick, mit 1, 2, 3 … oder dem Anfangsbuchstaben.")
+        let hint = NSTextField(wrappingLabelWithString: "Use ↑ ↓ to set the order. In the popup, pick a browser by clicking, pressing 1, 2, 3 … or its first letter.")
         hint.font = .systemFont(ofSize: 11)
         hint.textColor = .secondaryLabelColor
 
@@ -90,10 +90,10 @@ final class SettingsController: NSObject, NSWindowDelegate {
         stack.alignment = .leading
         stack.spacing = 4
 
-        let setDefault = NSButton(title: "Als Standardbrowser festlegen", target: self, action: #selector(makeDefault))
+        let setDefault = NSButton(title: "Set as Default Browser", target: self, action: #selector(makeDefault))
         defaultLabel.font = .systemFont(ofSize: 11)
         defaultLabel.textColor = .secondaryLabelColor
-        let done = NSButton(title: "Fertig", target: self, action: #selector(closeWindow))
+        let done = NSButton(title: "Done", target: self, action: #selector(closeWindow))
         done.keyEquivalent = "\r"
         let bottom = NSStackView(views: [setDefault, defaultLabel, NSView(), done])
         bottom.orientation = .horizontal
@@ -148,7 +148,7 @@ final class SettingsController: NSObject, NSWindowDelegate {
             stack.addArrangedSubview(row)
         }
         if order.isEmpty {
-            stack.addArrangedSubview(NSTextField(labelWithString: "Keine Browser gefunden."))
+            stack.addArrangedSubview(NSTextField(labelWithString: "No browsers found."))
         }
     }
 
@@ -175,7 +175,7 @@ final class SettingsController: NSObject, NSWindowDelegate {
         return Bundle(url: h)?.bundleIdentifier == Bundle.main.bundleIdentifier
     }
     func updateDefaultLabel() {
-        defaultLabel.stringValue = isDefault() ? "✓ ist Standard" : "ist nicht Standard"
+        defaultLabel.stringValue = isDefault() ? "✓ is default" : "not default"
     }
     @objc func makeDefault() {
         let me = Bundle.main.bundleURL
@@ -213,7 +213,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    // Erneuter Doppelklick, während die App läuft
+    // Double-clicked again while running
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         if settings == nil && panel == nil { openSettings() }
         return false
@@ -239,7 +239,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if list.count == 1 { open(url, with: list[0].appURL); showNext(); return }
         if list.isEmpty { NSSound.beep(); showNext(); return }
 
-        // Tastenkürzel: Anfangsbuchstabe, falls eindeutig
+        // Shortcuts: first letter, if unique
         let letters = list.map { String($0.name.lowercased().prefix(1)) }
         func index(for key: String) -> Int? {
             if let n = Int(key), n >= 1, n <= list.count { return n - 1 }
@@ -290,7 +290,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             btn.isBordered = false
             btn.font = .systemFont(ofSize: 12, weight: .medium)
             btn.lineBreakMode = .byTruncatingTail
-            btn.toolTip = "\(b.name) – Taste \(i + 1)"
+            btn.toolTip = "\(b.name) – key \(i + 1)"
             btn.tag = i
             btn.target = self
             btn.action = #selector(clicked(_:))
@@ -326,7 +326,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc func clicked(_ sender: NSButton) { choose?(sender.tag) }
 }
 
-// Einstellungen der früheren Version «BrowserWahl» einmalig übernehmen
+// Migrate settings once from the former "BrowserWahl" version
 if UserDefaults.standard.object(forKey: Store.key) == nil,
    let old = UserDefaults(suiteName: "local.browserwahl")?.stringArray(forKey: Store.key) {
     Store.enabledIDs = old

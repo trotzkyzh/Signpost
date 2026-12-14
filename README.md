@@ -1,30 +1,30 @@
 # Signpost
 
-Eine winzige native macOS-App: Als Standardbrowser eingerichtet, öffnet sie bei jedem angeklickten Link ein kleines Popup beim Mauszeiger, in dem du wählst, mit welchem Browser der Link aufgehen soll.
+A tiny native macOS app that asks where every link should go. Set it as your default browser, and whenever you click a link, a small popup appears right at your mouse pointer so you can pick the browser to open it in.
 
-## Funktionen
+## Features
 
-- Popup mit den Icons der gewählten Browser, oben die Domain des Links
-- Auswahl per Klick, mit den Tasten **1, 2, 3 …** oder dem Anfangsbuchstaben
-- **Esc** oder ein Klick daneben bricht ab
-- Einstellungen (Doppelklick auf die App): Browser an- und abwählen, Reihenfolge mit ↑ ↓ festlegen, als Standardbrowser festlegen
-- Neu installierte Browser erscheinen automatisch in den Einstellungen
-- Ist nur ein Browser gewählt, öffnet sich der Link direkt dort
-- Kein Dock-Symbol, beendet sich nach der Wahl wieder
+- Popup with the icons of your chosen browsers, with the link's domain on top
+- Pick by clicking, pressing **1, 2, 3 …**, or the browser's first letter
+- **Esc** or a click outside cancels
+- Settings (double-click the app): choose which browsers to offer, set their order with ↑ ↓, make Signpost your default browser
+- Newly installed browsers show up in the settings automatically
+- With only one browser selected, links open there directly
+- No Dock icon; quits after you choose
 
-## Bauen
+## Build
 
-Benötigt macOS 13 oder neuer und die Xcode Command Line Tools (`swiftc`).
+Requires macOS 13 or later and the Xcode Command Line Tools (`swiftc`).
 
 ```bash
 ./build.sh
 cp -R build/Signpost.app ~/Applications/
 ```
 
-Danach Signpost per Doppelklick öffnen und «Als Standardbrowser festlegen» wählen.
+Then double-click Signpost and choose "Set as Default Browser".
 
-## Lizenz
+## License
 
-MIT – siehe [LICENSE](LICENSE).
+MIT – see [LICENSE](LICENSE).
 
 © 2026 timmelsjoch SW productions
