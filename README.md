@@ -1,3 +1,5 @@
+<img src="icon.png" width="128" alt="Signpost icon">
+
 # Signpost
 
 A tiny native macOS app that asks where every link should go. Set it as your default browser, and whenever you click a link, a small popup appears right at your mouse pointer so you can pick the browser to open it in.
@@ -20,6 +22,8 @@ Requires macOS 13 or later and the Xcode Command Line Tools (`swiftc`).
 ./build.sh
 cp -R build/Signpost.app ~/Applications/
 ```
+
+The app icon is drawn in code by `icon.swift`; `build.sh` renders it.
 
 Then double-click Signpost and choose "Set as Default Browser".
 
